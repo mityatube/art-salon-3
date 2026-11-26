@@ -1,9 +1,7 @@
 <template>
-  <v-container class="section-media">
+  <v-container fluid class="section-media">
     <v-row
-        align="center"
-        justify="space-between"
-        :dense="true"
+        justify="center"
         class="flex-column-on-mobile"
     >
       <v-col
@@ -52,7 +50,7 @@ const { mobile } = useDisplay();
 <style scoped>
 .section-media {
   max-width: 80%;
-  margin-left: 15%;
+  margin-left: 11%;
 }
 
 .section-media :deep(.v-row) {
@@ -74,12 +72,16 @@ const { mobile } = useDisplay();
   font-size: 25px;
   line-height: 1.7;
   text-align: center;
+  padding-top: 11%;
 }
 
-@media (max-width: 1260px) {
+@media (max-width: 1145px) {
+  .section-media__text {
+    padding-top: 18%;
+  }
   .section-media {
     max-width: 80%;
-    margin-left: 15%;
+    margin-left: 10%;
   }
   .section-media__text p {
     font-size: 20px;
@@ -101,12 +103,19 @@ const { mobile } = useDisplay();
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 840px) {
+  .section-media {
+    padding-top: 50px;
+  }
+
   .section-media__carousel {
     max-width: 100%;
   }
-  .section-media__text p {
-    font-size: 15px;
+}
+
+@media (max-width: 765px) {
+  .section__container p {
+    font-size: 17px;
   }
 }
 </style>

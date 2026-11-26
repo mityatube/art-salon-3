@@ -51,6 +51,12 @@ export default defineNuxtConfig({
                 {
                     rel: 'stylesheet',
                     href: 'https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap'
+                },
+                {
+                    rel: 'stylesheet',
+                    href: process.env.NODE_ENV === 'production'
+                        ? '/art-salon-3/fonts/Zen_Kaku_Gothic_New/fonts.css'
+                        : '/fonts/Zen_Kaku_Gothic_New/fonts.css'
                 }
             ]
         },

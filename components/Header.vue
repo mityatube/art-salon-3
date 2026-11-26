@@ -3,100 +3,161 @@
       app
       elevation="0"
       color="white"
-      height="84"
-      class="px-4 border-b"
+      height="70"
+      class="px-4 border-b custom-header"
   >
-    <v-app-bar-nav-icon
-        class="d-md-none"
-        @click="drawer = !drawer"
-        style="color: #E8AC66"
-    />
-    <NuxtLink
-        to="/"
-        class="d-flex align-center text-decoration-none"
-    >
-      <v-img
-          src="/logoVyatkaArt.svg"
-          class="logo-image mr-3"
-          cover
+    <div class="d-flex align-center header-top" style="width: 98%">
+      <NuxtLink to="/" class="d-flex align-center text-decoration-none">
+        <v-img
+            src="/logoVyatkaArt.svg"
+            class="logo mr-3"
+            cover
+        />
+      </NuxtLink>
+      <v-spacer/>
+      <a target="_blank" class="d-none d-md-flex align-center mr-2">
+        <v-btn
+            v-for="social in contactInfo.socials"
+            :key="social.name"
+            width="40px"
+            height="40px"
+            :href="social.href"
+            variant="plain"
+            target="_blank"
+            class="social-btn"
+        >
+          <v-tooltip activator="parent" location="top" :text="social.tooltip"></v-tooltip>
+          <template #prepend>
+            <v-icon v-if="!social.isSvg" size="31" :color="COLORS.BLACK" v-ripple>{{ social.icon }}</v-icon>
+            <img
+                v-else
+                :src="useRuntimeConfig().app.baseURL + social.icon"
+                width="31"
+                height="31"
+                class="invert-icon"
+            >
+          </template>
+        </v-btn>
+      </a>
+      <v-app-bar-nav-icon
+          class="d-md-none"
+          @click="drawer = !drawer"
+          :style="{ color: COLORS.PRIMARY }"
       />
-    </NuxtLink>
-
-    <v-spacer/>
-
-    <div class="d-none d-md-flex align-center ga-6" style="margin-right: 10px;">
-      <NuxtLink
+    </div>
+    <div class="d-none d-md-flex align-center nav-row justify-center w-100">
+      <a
           v-for="item in menu"
           :key="item.title"
-          :to="item.link"
+          :href="item.link"
           class="nav-link"
       >
         {{ item.title }}
-      </NuxtLink>
+      </a>
     </div>
   </v-app-bar>
-
   <v-navigation-drawer
-      app
       v-model="drawer"
       temporary
-      location="left"
-      :width="500"
+      width="100%"
+      location="right"
       class="drawer-center"
   >
     <v-list>
       <v-list-item
           v-for="item in menu"
           :key="item.title"
-          :to="item.link"
+          :href="item.link"
           :title="item.title"
+          @click="drawer = false"
       />
     </v-list>
+    <div class="d-flex justify-center align-center pa-4" style="margin-top: 95px;">
+      <v-btn
+          v-for="social in contactInfo.socials"
+          :key="'drawer-' + social.name"
+          width="48px"
+          height="48px"
+          :href="social.href"
+          variant="plain"
+          target="_blank"
+          class="social-btn mx-1"
+      >
+        <v-tooltip activator="parent" location="top" :text="social.tooltip"></v-tooltip>
+        <template #prepend>
+          <v-icon v-if="!social.isSvg" size="31" :color="COLORS.BLACK" v-ripple>{{ social.icon }}</v-icon>
+          <img
+              v-else
+              :src="useRuntimeConfig().app.baseURL + social.icon"
+              width="31"
+              height="31"
+              class="invert-icon"
+          >
+        </template>
+      </v-btn>
+    </div>
   </v-navigation-drawer>
 </template>
 
 <script setup lang="ts">
 import {ref} from 'vue'
-import {navigationItems} from "~/config/navigation";
+import {navigationItems} from "~/config/navigation"
+import {COLORS} from '~/config/section'
+import {contactInfo} from '~/config/contacts.ts'
 
 const drawer = ref(false)
-
 const menu = navigationItems
 </script>
 
 <style scoped>
-.logo-image {
-  width: 52px;
-  height: 52px;
+.logo {
+  margin-left: 5%;
+  margin-top: 5%;
+  width: 60px;
+  height: 60px;
   flex: none;
-  margin-left: 22%;
 }
 
+
 .border-b {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid rgb(223, 222, 222);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 .nav-link {
   position: relative;
-  color: #000000;
   text-decoration: none;
-  font-weight: 300;
-  transition: opacity 0.2s ease;
+  color: #000000;
+  font-weight: 400;
+  font-size: 12pt;
+  opacity: 1;
 }
 
 .nav-link:hover {
   opacity: 0.7;
+  transition: opacity 0.2s ease;
 }
+
 .drawer-center {
+  background: linear-gradient(180deg, #f4f4f4 75%, #FFFFFF 100%);
+}
+
+.drawer-center :deep(.v-list-item) {
   text-align: center;
+  justify-content: center;
+}
+
+.drawer-center :deep(.v-list-item-title) {
+  font-weight: 400;
+  font-size: 19px;
+  padding-top: 11%;
 }
 
 .nav-link::after {
   content: '';
   position: absolute;
   left: 0;
-  bottom: -6px;
+  bottom: -0.5px;
   width: 0;
   height: 2px;
   background: #E8AC66;
@@ -105,5 +166,36 @@ const menu = navigationItems
 
 .nav-link:hover::after {
   width: 100%;
+}
+
+@media (min-width: 840px) {
+  .custom-header {
+    height: 95px !important;
+  }
+  .custom-header :deep(.v-toolbar__content) {
+    flex-direction: column !important;
+    height: auto !important;
+  }
+  .header-top {
+    border-bottom: 1px solid rgb(223, 222, 222);
+  }
+  .nav-row {
+    gap: 150px;
+  }
+}
+
+@media (min-width: 840px) and (max-width: 959px) {
+  .nav-row {
+    gap: 100px;
+  }
+}
+
+.social-btn {
+  opacity: 1 !important;
+  transition: opacity 0.2s ease;
+}
+
+.social-btn:hover {
+  opacity: 0.7 !important;
 }
 </style>

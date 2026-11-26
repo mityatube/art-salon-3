@@ -1,80 +1,62 @@
 <template>
-  <div id="contact" class="contact-anchor"></div>
-  <v-container class="map-container map-info-container section-container">
-    <div class="main-page-content">
-      <div class="contact-wrapper">
-        <div class="map-block">
-          <iframe
-              :src="contactInfo.mapSrc"
-              class="map-frame"
-          ></iframe>
-        </div>
-        <div class="contact-info">
-          <div>
-            <h4 class="text-white mb-5">Режим работы</h4>
-            <div
-                v-for="item in contactInfo.schedule"
-                :key="item.days"
-                class="schedule-item"
+  <div class="contact-anchor"></div>
+  <v-container fluid class="map-container map-info-container section-container">
+    <v-row justify="center">
+      <v-col cols="12" class="text-center">
+        <div class="main-page-content">
+          <div class="contact-wrapper">
+            <v-col
+                cols="12"
+                md="6"
             >
-              <span>{{ item.days }}</span>
-              <span>{{ item.hours }}</span>
-            </div>
-          </div>
-          <div>
-            <h4 class="text-white mb-5">Свяжитесь с нами</h4>
-            <div class="schedule-bottom-item">
-              <span>Телефон</span>
-              <a :href="contactInfo.phoneHref" class="contact-link">{{ contactInfo.phone }}</a>
-            </div>
-            <div class="schedule-bottom-item email-margin">
-              <span>Email</span>
-              <a :href="contactInfo.emailHref" class="contact-link">{{ contactInfo.email }}</a>
-            </div>
-          </div>
-          <div class="social-buttons">
-            <v-btn
-                v-for="social in contactInfo.socials"
-                :key="social.name"
-                width="55px"
-                height="55px"
-                :href="social.href"
-                variant="plain"
-                target="_blank"
-                class="social-btn"
+              <div class="map-block">
+                <iframe
+                    :src="contactInfo.mapSrc"
+                    class="map-frame"
+                ></iframe>
+              </div>
+            </v-col>
+            <v-col
+                cols="12"
+                md="6"
             >
-              <v-tooltip activator="parent" location="top" :text="social.tooltip"></v-tooltip>
-              <template #prepend>
-                <v-icon v-if="!social.isSvg" size="45" v-ripple>{{ social.icon }}</v-icon>
-                <img
-                    v-else
-                    :src="useRuntimeConfig().app.baseURL + social.icon"
-                    width="45"
-                    height="45"
-                    class="invert-icon"
-                >
-              </template>
-            </v-btn>
+              <div class="contact-info">
+                <div>
+                  <h5 class="text-white mb-5">РЕЖИМ РАБОТЫ</h5>
+                  <div
+                      v-for="item in contactInfo.schedule"
+                      :key="item.days"
+                      class="schedule-item"
+                  >
+                    <span>{{ item.days }}</span>
+                    <span>{{ item.hours }}</span>
+                  </div>
+                </div>
+                <div>
+                  <h5 class="text-white mb-5">СВЯЖИТЕСЬ С НАМИ</h5>
+                  <div class="schedule-bottom-item">
+                    <span>Телефон</span>
+                    <a :href="contactInfo.phoneHref" class="contact-link">{{ contactInfo.phone }}</a>
+                  </div>
+                  <div class="schedule-bottom-item email-margin">
+                    <span>Email</span>
+                    <a :href="contactInfo.emailHref" class="contact-link">{{ contactInfo.email }}</a>
+                  </div>
+                </div>
+              </div>
+            </v-col>
           </div>
         </div>
-      </div>
-    </div>
+      </v-col>
+    </v-row>
   </v-container>
 </template>
 
 <script setup lang="ts">
-import { contactInfo } from '~/config/contacts'
+import {contactInfo} from '~/config/contacts'
 </script>
 
 <style scoped>
-.invert-icon {
-  filter: brightness(0) invert(1);
-}
-
-.contact-anchor {
-  margin-bottom: 40px;
-}
-
 .main-page-content {
   width: 100%;
 }
@@ -84,21 +66,21 @@ import { contactInfo } from '~/config/contacts'
 }
 
 .map-container {
-  min-height: 50vh;
+  min-height: auto;
   background-color: #E8AC66;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 15px 35px;
+  padding: 11px 0;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
 }
 
 .map-frame {
-  height: 380px;
+  height: 358px;
   border: 0;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
   display: block;
-  width: 700px;
+  width: 95%;
 }
 
 .contact-wrapper {
@@ -110,15 +92,22 @@ import { contactInfo } from '~/config/contacts'
 
 .map-block {
   min-width: 0;
+  margin-left: 20%;
 }
 
 .contact-info {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   color: white;
-  width: 550px;
+  width: 80%;
 }
+
+.contact-info h5 {
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
 
 .contact-link {
   color: white;
@@ -127,7 +116,7 @@ import { contactInfo } from '~/config/contacts'
 }
 
 .contact-link:hover {
-  opacity: 0.8;
+  opacity: 0.7;
 }
 
 .schedule-item {
@@ -135,6 +124,7 @@ import { contactInfo } from '~/config/contacts'
   justify-content: space-between;
   margin-bottom: 16px;
   font-size: 18px;
+  font-weight: 500;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   padding-bottom: 8px;
 }
@@ -143,6 +133,7 @@ import { contactInfo } from '~/config/contacts'
   display: flex;
   justify-content: space-between;
   font-size: 18px;
+  font-weight: 500;
   padding-bottom: 8px;
 }
 
@@ -150,26 +141,19 @@ import { contactInfo } from '~/config/contacts'
   margin-bottom: 10px;
 }
 
-.social-buttons {
-  display: flex;
-  flex-direction: row;
-  gap: 16px;
-}
-
 @media (max-width: 1170px) {
   .map-container {
-    max-width: 96%;
-    margin-left: 2%;
-    padding: 30px 20px;
+    padding: 10px 20px;
   }
 
   .contact-wrapper {
     flex-direction: column;
-    gap: 20px;
+    gap: 5px;
   }
 
   .map-block {
-    width: 100%;
+    margin-left: 3%;
+    width: 99%;
   }
 
   .contact-info {
@@ -183,6 +167,7 @@ import { contactInfo } from '~/config/contacts'
   }
 
   .map-block {
+    margin-left: 0%;
     width: 100%;
   }
 
@@ -192,7 +177,16 @@ import { contactInfo } from '~/config/contacts'
   }
 
   .map-frame {
-    width: 100%;
+    width: 99%;
+  }
+
+  h5 {
+    font-size: 14px;
+  }
+
+  .schedule-item,
+  .schedule-bottom-item {
+    font-size: 14px;
   }
 }
 </style>

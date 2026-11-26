@@ -1,22 +1,20 @@
 <template>
-  <About/>
+  <section id="about" class="section-about">
+    <About/>
+  </section>
   <div class="section-about__banner">
-    <img src="/images/derevnya_doma.jpg" alt="Деревня" class="section-about__banner-image" />
+    <img src="/images/derevnya_doma.jpg" alt="Деревня" class="section-about__banner-image"/>
   </div>
-  <div id="arts"></div>
-  <div class="section-block">
-    <section class="section-block__content">
-      <Arts/>
-    </section>
-  </div>
-  <div id="handcraft"></div>
-  <v-divider class="border-opacity-25 section-divider"></v-divider>
-  <div class="section-block">
-    <section class="section-block__content">
-      <Handcraft/>
-    </section>
-  </div>
-  <ContactSection/>
+  <section id="arts" class="section-block section-block__content section--gray">
+    <Arts/>
+  </section>
+  <section id="handcraft" class="section-block section-block__content">
+    <Handcraft/>
+  </section>
+  <section id="contact" style="
+  border-bottom: 1px solid rgb(223, 222, 222)">
+    <ContactSection/>
+  </section>
   <v-fab
       v-scroll="onScroll"
       :active="showScrollTop"
@@ -48,24 +46,19 @@ const scrollToTop = () => {
 </script>
 
 <style scoped>
-.section-divider {
-  margin: 3% 5%;
+.section-block {
+  border-bottom: 1px solid rgb(223, 222, 222)
 }
 
-.section-block {
-  margin-top: 16px;
+.section--gray {
+  background: #f4f4f4;
 }
 
 .section-block__content {
-  padding: 4px 0;
-  max-width: 90%;
+  padding: 90px 0;
 }
 
 @media (max-width: 1170px) {
-  .section-block {
-    margin-top: 30px;
-  }
-
   .section-block__content {
     padding: 4px 0;
   }
@@ -83,8 +76,6 @@ const scrollToTop = () => {
 
 .section-about__banner {
   width: 100%;
-  margin-top: 30px;
-  margin-bottom: 50px;
 }
 
 .section-about__banner-image {

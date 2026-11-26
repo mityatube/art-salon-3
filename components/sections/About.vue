@@ -1,15 +1,19 @@
 <template>
-  <div class="d-flex justify-center" style="background: linear-gradient(180deg, #f4f4f4 5%, #FFFFFF 100%);">
-    <v-container class="section-about">
-      <div class="section-about__content" id="about">
-        <h2 v-if="!mobile">{{ sectionsData.about.title }}</h2>
-        <h3 v-else>{{ sectionsData.about.title }}</h3>
-        <h3 v-if="!mobile">{{ sectionsData.about.subtitle }}</h3>
-        <h4 v-else>{{ sectionsData.about.subtitle }}</h4>
-        <p class="section-about__text">
-          {{ sectionsData.about.text }}
-        </p>
-      </div>
+  <div class="d-flex justify-center section-align">
+    <v-container fluid class="section__container">
+      <v-row justify="center">
+        <v-col cols="12" class="text-center">
+          <div>
+            <h3 v-if="!mobile">{{ sectionsData.about.title }}</h3>
+            <h4 v-else>{{ sectionsData.about.title }}</h4>
+            <h4 v-if="!mobile">{{ sectionsData.about.subtitle }}</h4>
+            <h5 v-else>{{ sectionsData.about.subtitle }}</h5>
+            <p class="section__container__text">
+              {{ sectionsData.about.text }}
+            </p>
+          </div>
+        </v-col>
+      </v-row>
     </v-container>
   </div>
 
@@ -23,44 +27,42 @@ const {mobile} = useDisplay();
 </script>
 
 <style scoped>
-.section-about {
-  max-width: 55%;
+.section__container {
+  min-height: 20vh;
+  display: flex;
+  align-items: center;
 }
 
-.section-about__content {
-  padding-top: 88px;
-  text-align: center;
+.section-align {
+  background: linear-gradient(180deg, #f4f4f4 5%, #FFFFFF 100%);
+  padding-top: 30px;
+  padding-bottom: 50px;
 }
 
-.section-about__text {
+.section__container__text {
   font-size: 25px;
   line-height: 1.7;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
 }
 
-@media (max-width: 1260px) {
-  .section-about__content p {
+@media (max-width: 1145px) {
+  .section__container p {
     font-size: 20px;
   }
 }
 
-@media (max-width: 960px) {
-  .section-about__content {
-    padding-top: 120px;
+@media (max-width: 840px) {
+  .section-align {
+    padding-top: 10px;
+    padding-bottom: 30px;
   }
 }
 
 @media (max-width: 765px) {
-  .section-about {
-    max-width: 85%;
-  }
-
-  .section-about__content {
-    max-width: 80%;
-    margin-left: 10%;
-  }
-
-  .section-about__content p {
-    font-size: 15px;
+  .section__container p {
+    font-size: 17px;
   }
 }
 </style>
