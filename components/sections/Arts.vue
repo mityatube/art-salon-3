@@ -64,7 +64,6 @@ const { mobile } = useDisplay();
 
 .section-media__carousel {
   width: 100%;
-  border-radius: 12px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
 }
 
@@ -89,8 +88,15 @@ const { mobile } = useDisplay();
 }
 
 @media (max-width: 960px) {
+  .section-media {
+    max-width: 100%;
+    margin-left: 0;
+  }
+
   .section-media__text {
     padding: 12px 0;
+    max-width: 800px;
+    margin: 0 auto;
   }
 
   .section-media__carousel {
@@ -114,7 +120,7 @@ const { mobile } = useDisplay();
 }
 
 @media (max-width: 765px) {
-  .section__container p {
+  .section-media__text p {
     font-size: 17px;
   }
 }

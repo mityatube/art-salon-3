@@ -54,7 +54,6 @@ const { mobile } = useDisplay();
 .section-media__image {
   width: 85%;
   aspect-ratio: 4 / 3;
-  border-radius: 12px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
 }
 
@@ -81,8 +80,16 @@ const { mobile } = useDisplay();
 }
 
 @media (max-width: 960px) {
-  .section-media__text p {
+  .section-media__text {
+    margin-left: 0;
+    padding-left: 0;
+    max-width: 800px;
+    margin: 0 auto;
     padding: 12px 0;
+  }
+
+  .section-media__text p {
+    padding: 0;
   }
 
   .section-media__image {
@@ -95,20 +102,28 @@ const { mobile } = useDisplay();
 }
 
 @media (max-width: 840px) {
+  .section-media {
+    padding-bottom: 40px;
+  }
+
   .section-media__text {
-    padding-top: 0%;
-    padding-left: 0%;
-    max-width: 80%;
+    max-width: 800px;
+    margin: 0 auto;
   }
 
   .section-media__image {
-    max-width: 80%;
-    margin-left: 10%;
+    max-width: 100%;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .section-media__image-wrapper {
+    padding: 0 16px;
   }
 }
 
 @media (max-width: 765px) {
-  .section__container p {
+  .section-media__text p {
     font-size: 17px;
   }
 }

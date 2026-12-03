@@ -4,10 +4,8 @@
       <v-row justify="center">
         <v-col cols="12" class="text-center">
           <div>
-            <h3 v-if="!mobile">{{ sectionsData.about.title }}</h3>
-            <h4 v-else>{{ sectionsData.about.title }}</h4>
-            <h4 v-if="!mobile">{{ sectionsData.about.subtitle }}</h4>
-            <h5 v-else>{{ sectionsData.about.subtitle }}</h5>
+            <h4 v-if="!mobile">{{ sectionsData.about.title }}</h4>
+            <h5 v-else>{{ sectionsData.about.title }}</h5>
             <p class="section__container__text">
               {{ sectionsData.about.text }}
             </p>
@@ -34,7 +32,7 @@ const {mobile} = useDisplay();
 }
 
 .section-align {
-  background: linear-gradient(180deg, #f4f4f4 5%, #FFFFFF 100%);
+  background: linear-gradient(180deg, #f4f4f4 15%, #FFFFFF 100%);
   padding-top: 30px;
   padding-bottom: 50px;
 }

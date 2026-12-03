@@ -2,9 +2,11 @@
   <section id="about" class="section-about">
     <About/>
   </section>
-  <div class="section-about__banner">
-    <img src="/images/derevnya_doma.jpg" alt="Деревня" class="section-about__banner-image"/>
-  </div>
+  <section>
+    <div class="section-about__banner">
+      <img src="/images/derevnya_doma.jpg" alt="Деревня" class="section-about__banner-image"/>
+    </div>
+  </section>
   <section id="arts" class="section-block section-block__content section--gray">
     <Arts/>
   </section>
@@ -65,10 +67,6 @@ const scrollToTop = () => {
 }
 
 @media (max-width: 618px) {
-  .section-block {
-    margin-top: 24px;
-  }
-
   .scroll-top-fab {
     transition: all 0.3s ease;
   }
