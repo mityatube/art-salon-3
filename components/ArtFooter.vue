@@ -88,6 +88,10 @@ import { contactInfo } from "~/config/contacts";
   --v-row-gap: 12px;
 }
 
+.art-footer :deep(.v-row--density-default) {
+  --v-col-gap-y: 5px;
+}
+
 .footer-block h4 {
   font-size: 11pt;
   margin-bottom: 12px;
@@ -104,6 +108,18 @@ import { contactInfo } from "~/config/contacts";
   text-decoration: none;
   line-height: 1.1;
   text-align: left;
+}
+
+.footer-block ul {
+  padding-left: 20px;
+}
+
+.footer-block li {
+  text-align: left;
+}
+
+.footer-block li::marker {
+  color: #E8AC66;
 }
 
 .social-btn {
@@ -126,7 +142,6 @@ import { contactInfo } from "~/config/contacts";
 }
 
 .footer-bottom {
-  margin-top: 25px;
   padding-top: 10px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   text-align: center;

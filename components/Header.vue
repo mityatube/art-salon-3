@@ -3,14 +3,15 @@
       app
       elevation="0"
       color="white"
-      height="70"
+      height="75"
       class="px-4 border-b custom-header"
   >
     <div class="d-flex align-center header-top" style="width: 98%">
       <NuxtLink to="/" class="d-flex align-center text-decoration-none">
         <v-img
-            src="/logoVyatkaArt.svg"
+            src="/titileLogoVyatka.svg"
             class="logo mr-3"
+            style="margin-bottom: 5px;"
             cover
         />
       </NuxtLink>
@@ -113,8 +114,8 @@ const menu = navigationItems
 .logo {
   margin-left: 5%;
   margin-top: 5%;
-  width: 60px;
-  height: 60px;
+  width: 180px;
+  height: 57px;
   flex: none;
 }
 
@@ -139,18 +140,43 @@ const menu = navigationItems
 }
 
 .drawer-center {
-  background: linear-gradient(180deg, #f4f4f4 75%, #FFFFFF 100%);
+  background: linear-gradient(180deg, #f4f4f4 25%, #FFFFFF 100%);
 }
 
 .drawer-center :deep(.v-list-item) {
   text-align: center;
   justify-content: center;
+  background: transparent !important;
+  position: relative;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.drawer-center :deep(.v-list-item:hover) {
+  opacity: 0.7;
+  background: transparent !important;
+}
+
+.drawer-center :deep(.v-list-item::after) {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 0;
+  height: 2px;
+  background: #E8AC66;
+  transition: width 0.25s ease, left 0.25s ease;
+}
+
+.drawer-center :deep(.v-list-item:hover::after) {
+  width: 100%;
+  left: 0;
 }
 
 .drawer-center :deep(.v-list-item-title) {
   font-weight: 400;
   font-size: 19px;
-  padding-top: 11%;
+  padding: 22px 0;
 }
 
 .nav-link::after {
@@ -170,7 +196,7 @@ const menu = navigationItems
 
 @media (min-width: 840px) {
   .custom-header {
-    height: 95px !important;
+    height: 105px !important;
   }
   .custom-header :deep(.v-toolbar__content) {
     flex-direction: column !important;

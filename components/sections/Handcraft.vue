@@ -1,5 +1,5 @@
 <template>
-  <v-container fluid class="section-media">
+  <v-container fluid class="section-media handcraft-section">
     <v-row
         justify="center"
         class="flex-column-on-mobile"
@@ -43,6 +43,10 @@ const { mobile } = useDisplay();
 </script>
 
 <style scoped>
+.handcraft-section {
+  background: linear-gradient(to bottom, #ffffff, #f4f4f4, #ffffff);
+}
+
 .handcraft-title {
   margin-bottom: 11px;
 }
@@ -118,7 +122,9 @@ const { mobile } = useDisplay();
   }
 
   .section-media__image-wrapper {
-    padding: 0 16px;
+    display: flex;
+    justify-content: center;
+    padding: 0;
   }
 }
 
