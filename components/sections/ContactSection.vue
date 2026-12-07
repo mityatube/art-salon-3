@@ -10,10 +10,9 @@
                 md="6"
             >
               <div class="map-block">
-                <iframe
-                    :src="contactInfo.mapSrc"
-                    class="map-frame"
-                ></iframe>
+                <iframe style="border: none;" width="95%" height="320px"
+                        src="https://platform.2gis.ru/api/map-constructor/widget?id=bd5a8fb1-4361-4bc7-ab8f-c1300d32068e"
+                        sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"></iframe>
               </div>
             </v-col>
             <v-col
@@ -75,14 +74,6 @@ import {contactInfo} from '~/config/contacts'
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
 }
 
-.map-frame {
-  height: 358px;
-  border: 0;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
-  display: block;
-  width: 95%;
-}
-
 .contact-wrapper {
   display: flex;
   gap: 50px;
@@ -104,7 +95,7 @@ import {contactInfo} from '~/config/contacts'
 }
 
 .contact-info h5 {
-  font-weight: 500;
+  font-weight: 450;
   letter-spacing: 1px;
 }
 
@@ -122,23 +113,17 @@ import {contactInfo} from '~/config/contacts'
 .schedule-item {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 16px;
   font-size: 18px;
-  font-weight: 500;
+  font-weight: 450;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  padding-bottom: 8px;
 }
 
 .schedule-bottom-item {
   display: flex;
   justify-content: space-between;
   font-size: 18px;
-  font-weight: 500;
+  font-weight: 450;
   padding-bottom: 8px;
-}
-
-.email-margin {
-  margin-bottom: 10px;
 }
 
 @media (max-width: 1170px) {

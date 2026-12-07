@@ -1,11 +1,11 @@
 <template>
-  <section id="about" class="section-about">
-    <About/>
-  </section>
   <section>
     <div class="section-about__banner">
       <img src="/images/derevnya_doma.jpg" alt="Деревня" class="section-about__banner-image"/>
     </div>
+  </section>
+  <section id="about" class="section-about">
+    <About/>
   </section>
   <section id="arts" class="section-block section-block__content section--gray">
     <Arts/>
@@ -26,7 +26,7 @@
       size="large"
       @click="scrollToTop"
       class="scroll-top-fab"
-      style="position: fixed; bottom: 24px; right: 24px; z-index: 1000;"
+      style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;"
   ></v-fab>
 </template>
 
@@ -48,6 +48,10 @@ const scrollToTop = () => {
 </script>
 
 <style scoped>
+.section-about {
+  border-bottom: 1px solid rgb(223, 222, 222);
+}
+
 .section-block {
   border-bottom: 1px solid rgb(223, 222, 222)
 }
@@ -81,11 +85,6 @@ const scrollToTop = () => {
   height: auto;
   display: block;
   object-fit: cover;
-}
-
-@media (max-width: 765px) {
-  .section-about__banner {
-    margin-top: 40px;
-  }
+  border-bottom: 1px solid rgb(223, 222, 222)
 }
 </style>

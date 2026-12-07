@@ -73,7 +73,7 @@
           @click="drawer = false"
       />
     </v-list>
-    <div class="d-flex justify-center align-center pa-4" style="margin-top: 95px;">
+    <div class="d-flex justify-center align-center pa-4" style="margin-top: 50px;">
       <v-btn
           v-for="social in contactInfo.socials"
           :key="'drawer-' + social.name"

@@ -27,5 +27,5 @@ export const contactInfo = {
     { name: 'yandex-maps', href: 'https://yandex.com/maps/org/khudozhestvenny_salon/1104185169/', icon: 'yandex-maps-svgrepo-com.svg', tooltip: 'Яндекс Карты', isSvg: true },
     { name: '2gis', href: 'https://2gis.ru/kirov/firm/8163302605593105', icon: '2gis-svgrepo-com.svg', tooltip: '2ГИС', isSvg: true }
   ] as SocialLink[],
-  mapSrc: 'https://yandex.ru/map-widget/v1/?um=constructor%3A829e9cc93cc3215f1f8630e8e2d1050650fe98177820ebfa629e6588aaef3803&source=constructor'
+  mapSrc: 'https://2gis.ru/kirov/search/%D1%85%D1%83%D0%B4%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B0%D0%BB%D0%BE%D0%BD%20%D0%90.%D0%9D.%20%D0%AE%D1%80%D1%87%D0%B5%D0%BD%D0%BA%D0%BE?m=49.672626%2C58.604197%2F16.8'
 }

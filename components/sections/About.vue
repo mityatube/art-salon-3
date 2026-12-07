@@ -43,6 +43,7 @@ const {mobile} = useDisplay();
   text-align: center;
   max-width: 800px;
   margin: 0 auto;
+  padding-bottom: 15px;
 }
 
 @media (max-width: 1145px) {
