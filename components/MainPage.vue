@@ -18,6 +18,7 @@
     <ContactSection/>
   </section>
   <v-fab
+      rounded="0"
       v-scroll="onScroll"
       :active="showScrollTop"
       location="bottom right"
@@ -80,11 +81,41 @@ const scrollToTop = () => {
   width: 100%;
 }
 
+@media (min-width: 840px) {
+  .section-about__banner {
+    padding-top: 30px;
+  }
+}
+
 .section-about__banner-image {
   width: 100%;
   height: auto;
   display: block;
   object-fit: cover;
   border-bottom: 1px solid rgb(223, 222, 222)
+}
+
+@media (max-width: 380px) {
+  .section-about__banner-image {
+    height: 135px;
+  }
+}
+
+@media (max-width: 430px) {
+  .section-about__banner-image {
+    height: 143px;
+  }
+}
+
+@media (max-width: 500px) {
+  .section-about__banner-image {
+    height: 147px;
+  }
+}
+
+@media (max-width: 590px) {
+  .section-about__banner-image {
+    height: 155px;
+  }
 }
 </style>

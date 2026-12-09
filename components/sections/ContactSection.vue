@@ -10,7 +10,7 @@
                 md="6"
             >
               <div class="map-block">
-                <iframe style="border: none;" width="95%" height="320px"
+                <iframe style="border: none;" width="98%" height="320px"
                         src="https://platform.2gis.ru/api/map-constructor/widget?id=bd5a8fb1-4361-4bc7-ab8f-c1300d32068e"
                         sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"></iframe>
               </div>
@@ -83,7 +83,7 @@ import {contactInfo} from '~/config/contacts'
 
 .map-block {
   min-width: 0;
-  margin-left: 20%;
+  margin-left: 15%;
 }
 
 .contact-info {
@@ -159,10 +159,6 @@ import {contactInfo} from '~/config/contacts'
   .map-container {
     min-height: 50vh;
     padding: 10px 10px;
-  }
-
-  .map-frame {
-    width: 99%;
   }
 
   h5 {

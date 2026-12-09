@@ -122,14 +122,14 @@ const menu = navigationItems
 
 .border-b {
   border-bottom: 1px solid rgb(223, 222, 222);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 7px 15px rgba(0, 0, 0, 0.08);
 }
 
 .nav-link {
   position: relative;
   text-decoration: none;
   color: #000000;
-  font-weight: 400;
+  font-weight: 500;
   font-size: 12pt;
   opacity: 1;
 }
@@ -185,7 +185,7 @@ const menu = navigationItems
   left: 0;
   bottom: -0.5px;
   width: 0;
-  height: 2px;
+  height: 2.5px;
   background: #E8AC66;
   transition: width 0.25s ease;
 }
@@ -203,7 +203,7 @@ const menu = navigationItems
     height: auto !important;
   }
   .header-top {
-    border-bottom: 1px solid rgb(223, 222, 222);
+    border-bottom: 1px solid rgb(0, 0, 0);
   }
   .nav-row {
     gap: 150px;

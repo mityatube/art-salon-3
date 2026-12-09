@@ -4,8 +4,8 @@
       <v-row justify="center">
         <v-col cols="12" class="text-center">
           <div>
-            <h4 v-if="!mobile">{{ sectionsData.about.title }}</h4>
-            <h5 v-else>{{ sectionsData.about.title }}</h5>
+            <h3 v-if="!mobile">{{ sectionsData.about.title }}</h3>
+            <h4 v-else>{{ sectionsData.about.title }}</h4>
             <p class="section__container__text">
               {{ sectionsData.about.text }}
             </p>
