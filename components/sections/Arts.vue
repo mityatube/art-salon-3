@@ -9,17 +9,23 @@
           md="6"
       >
         <div class="section-media__image-wrapper">
-          <v-carousel
-              class="section-media__carousel"
-              :show-arrows="false"
+          <v-defaults-provider
+              :defaults="{ VBtn: { variant: 'outlined', color: '#eee' } }"
           >
-            <v-carousel-item
-                v-for="(item, i) in sectionsData.paintings"
-                :key="i"
-                :src="app.baseURL + item.image"
-                alt="Картины. Изображения не загрузились"
-            ></v-carousel-item>
-          </v-carousel>
+            <v-carousel
+                class="section-media__carousel"
+                :show-arrows="true"
+                hide-delimiters
+                :progress="COLORS.PRIMARY"
+            >
+              <v-carousel-item
+                  v-for="(item, i) in sectionsData.paintings"
+                  :key="i"
+                  :src="app.baseURL + item.image"
+                  alt="Картины. Изображения не загрузились"
+              ></v-carousel-item>
+            </v-carousel>
+          </v-defaults-provider>
         </div>
       </v-col>
       <v-col
@@ -39,12 +45,13 @@
 </template>
 
 <script setup lang="ts">
-import { sectionsData } from "~/data/sections";
-import { useDisplay } from "vuetify";
+import {sectionsData} from "~/data/sections";
+import {useDisplay} from "vuetify";
+import {COLORS} from '~/config/section';
 
-const { app } = useRuntimeConfig()
+const {app} = useRuntimeConfig()
 
-const { mobile } = useDisplay();
+const {mobile} = useDisplay();
 </script>
 
 <style scoped>
@@ -64,7 +71,18 @@ const { mobile } = useDisplay();
 
 .section-media__carousel {
   width: 100%;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 7px 15px rgba(0, 0, 0, 0.08);
+}
+
+.section-media__carousel :deep(.v-carousel__prev),
+.section-media__carousel :deep(.v-carousel__next) {
+  background-color: transparent !important;
+}
+
+.section-media__carousel :deep(.v-carousel__prev .v-btn),
+.section-media__carousel :deep(.v-carousel__next .v-btn) {
+  background-color: transparent !important;
+  box-shadow: none !important;
 }
 
 .section-media__text {
@@ -78,10 +96,12 @@ const { mobile } = useDisplay();
   .section-media__text {
     padding-top: 18%;
   }
+
   .section-media {
     max-width: 80%;
     margin-left: 10%;
   }
+
   .section-media__text p {
     font-size: 20px;
   }

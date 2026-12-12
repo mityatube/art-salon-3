@@ -52,6 +52,7 @@
           :key="item.title"
           :href="item.link"
           class="nav-link"
+          @click="handleNavClick(item, $event)"
       >
         {{ item.title }}
       </a>
@@ -70,10 +71,10 @@
           :key="item.title"
           :href="item.link"
           :title="item.title"
-          @click="drawer = false"
+          @click="handleNavClick(item, $event); drawer = false"
       />
     </v-list>
-    <div class="d-flex justify-center align-center pa-4" style="margin-top: 50px;">
+    <div class="d-flex justify-center align-center pa-4" style="margin-top: 30px;">
       <v-btn
           v-for="social in contactInfo.socials"
           :key="'drawer-' + social.name"
@@ -105,9 +106,11 @@ import {ref} from 'vue'
 import {navigationItems} from "~/config/navigation"
 import {COLORS} from '~/config/section'
 import {contactInfo} from '~/config/contacts.ts'
+import {useNavScroll} from '~/config/useNavScroll'
 
 const drawer = ref(false)
 const menu = navigationItems
+const { handleNavClick } = useNavScroll()
 </script>
 
 <style scoped>
@@ -121,14 +124,14 @@ const menu = navigationItems
 
 
 .border-b {
-  border-bottom: 1px solid rgb(223, 222, 222);
+  border-bottom: 1px solid var(--color-border-gray);
   box-shadow: 0 7px 15px rgba(0, 0, 0, 0.08);
 }
 
 .nav-link {
   position: relative;
   text-decoration: none;
-  color: #000000;
+  color: var(--color-black);
   font-weight: 500;
   font-size: 12pt;
   opacity: 1;
@@ -140,7 +143,7 @@ const menu = navigationItems
 }
 
 .drawer-center {
-  background: linear-gradient(180deg, #f4f4f4 25%, #FFFFFF 100%);
+  background: linear-gradient(180deg, var(--color-light-gray) 25%, var(--color-white) 100%);
 }
 
 .drawer-center :deep(.v-list-item) {
@@ -164,7 +167,7 @@ const menu = navigationItems
   bottom: 4px;
   width: 0;
   height: 2px;
-  background: #E8AC66;
+  background: var(--color-primary);
   transition: width 0.25s ease, left 0.25s ease;
 }
 
@@ -186,7 +189,7 @@ const menu = navigationItems
   bottom: -0.5px;
   width: 0;
   height: 2.5px;
-  background: #E8AC66;
+  background: var(--color-primary);
   transition: width 0.25s ease;
 }
 
@@ -203,7 +206,7 @@ const menu = navigationItems
     height: auto !important;
   }
   .header-top {
-    border-bottom: 1px solid rgb(0, 0, 0);
+    border-bottom: 1px solid var(--color-border-black);
   }
   .nav-row {
     gap: 150px;

@@ -1,5 +1,14 @@
 :root {
   --font-zen: 'Zen Kaku Gothic New', sans-serif;
+  --color-primary: #E8AC66;
+  --color-primary-light: #F1C38F;
+  --color-light-gray: #f4f4f4;
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  --color-footer-bg: #2D8062;
+  --color-border-gray: rgb(223, 222, 222);
+  --color-border-black: rgb(0, 0, 0);
+  --color-btn-hover-bg: #dddddd;
 }
 
 * {
@@ -17,8 +26,8 @@ body {
   font-optical-sizing: auto;
   opacity: 1;
   transition-duration: 350ms;
-  background-color: #E8AC66;
-  color: #ffffff;
+  background-color: var(--color-primary);
+  color: var(--color-white);
   line-height: 1.6;
 }
 
@@ -34,7 +43,7 @@ h1, h2, h3 {
 
 h4, h5 {
   font-family: var(--font-zen );
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 0.5px;
 }
 
@@ -61,15 +70,15 @@ h5 {
 .btn-primary {
   display: inline-block;
   padding: 12px 24px;
-  background-color: #ffffff;
-  color: #000000;
+  background-color: var(--color-white);
+  color: var(--color-black);
   border-radius: 8px;
   text-decoration: none;
   transition: 0.3s;
 }
 
 .btn-primary:hover {
-  background-color: #dddddd;
+  background-color: var(--color-btn-hover-bg);
 }
 
 .gallery {
@@ -87,11 +96,11 @@ h5 {
 }
 
 .baseColor {
-  color: #E8AC66;
+  color: var(--color-primary);
 }
 
 .muted {
-  color: #ffffff;
+  color: var(--color-white);
   font-size: 14px;
 }
 

@@ -1,10 +1,10 @@
 <template>
-  <section>
+  <section id="about">
     <div class="section-about__banner">
       <img src="/images/derevnya_doma.jpg" alt="Деревня" class="section-about__banner-image"/>
     </div>
   </section>
-  <section id="about" class="section-about">
+  <section class="section-about">
     <About/>
   </section>
   <section id="arts" class="section-block section-block__content section--gray">
@@ -22,7 +22,7 @@
       v-scroll="onScroll"
       :active="showScrollTop"
       location="bottom right"
-      color="#F1C38F"
+      :color="COLORS.PRIMARY_LIGHT"
       icon="mdi-arrow-up"
       size="large"
       @click="scrollToTop"
@@ -36,11 +36,12 @@ import About from "~/components/sections/About.vue";
 import Arts from "~/components/sections/Arts.vue";
 import Handcraft from "~/components/sections/Handcraft.vue";
 import ContactSection from "~/components/sections/ContactSection.vue";
+import { COLORS, SCROLL_CONFIG } from '~/config/section';
 
 const showScrollTop = ref(false);
 
 const onScroll = () => {
-  showScrollTop.value = window.scrollY > 300;
+  showScrollTop.value = window.scrollY > SCROLL_CONFIG.TOP_THRESHOLD;
 };
 
 const scrollToTop = () => {
@@ -50,15 +51,15 @@ const scrollToTop = () => {
 
 <style scoped>
 .section-about {
-  border-bottom: 1px solid rgb(223, 222, 222);
+  border-bottom: 1px solid var(--color-border-gray);
 }
 
 .section-block {
-  border-bottom: 1px solid rgb(223, 222, 222)
+  border-bottom: 1px solid var(--color-border-gray)
 }
 
 .section--gray {
-  background: #f4f4f4;
+  background: var(--color-light-gray);
 }
 
 .section-block__content {
@@ -92,7 +93,7 @@ const scrollToTop = () => {
   height: auto;
   display: block;
   object-fit: cover;
-  border-bottom: 1px solid rgb(223, 222, 222)
+  border-bottom: 1px solid var(--color-border-gray);
 }
 
 @media (max-width: 380px) {

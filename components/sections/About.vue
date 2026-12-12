@@ -32,7 +32,7 @@ const {mobile} = useDisplay();
 }
 
 .section-align {
-  background: linear-gradient(180deg, #f4f4f4 25%, #FFFFFF 100%);
+  background: linear-gradient(180deg, var(--color-light-gray) 25%, var(--color-white) 100%);
   padding-top: 30px;
   padding-bottom: 50px;
 }

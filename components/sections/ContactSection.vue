@@ -11,7 +11,7 @@
             >
               <div class="map-block">
                 <iframe style="border: none;" width="98%" height="320px"
-                        src="https://platform.2gis.ru/api/map-constructor/widget?id=bd5a8fb1-4361-4bc7-ab8f-c1300d32068e"
+                        :src="MAP_IFRAME_SRC"
                         sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"></iframe>
               </div>
             </v-col>
@@ -53,6 +53,7 @@
 
 <script setup lang="ts">
 import {contactInfo} from '~/config/contacts'
+import {MAP_IFRAME_SRC} from '~/config/section'
 </script>
 
 <style scoped>
@@ -66,12 +67,11 @@ import {contactInfo} from '~/config/contacts'
 
 .map-container {
   min-height: auto;
-  background-color: #E8AC66;
+  background-color: var(--color-primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 11px 0;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 7px 15px rgba(0, 0, 0, 0.08);
 }
 
 .contact-wrapper {
@@ -137,8 +137,8 @@ import {contactInfo} from '~/config/contacts'
   }
 
   .map-block {
-    margin-left: 3%;
-    width: 99%;
+    margin-left: 0%;
+    width: 100%;
   }
 
   .contact-info {
@@ -149,11 +149,6 @@ import {contactInfo} from '~/config/contacts'
 @media (max-width: 782px) {
   .contact-wrapper {
     flex-direction: column;
-  }
-
-  .map-block {
-    margin-left: 0%;
-    width: 100%;
   }
 
   .map-container {

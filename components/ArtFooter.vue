@@ -47,7 +47,7 @@
                 :key="item.link"
                 class="baseColor"
             >
-              <a :href="item.link">{{ item.title }}</a>
+              <a :href="item.link" @click="handleNavClick(item, $event)">{{ item.title }}</a>
             </li>
           </ul>
         </v-col>
@@ -69,6 +69,8 @@
 <script setup lang="ts">
 import { navigationItems } from "~/config/navigation";
 import { contactInfo } from "~/config/contacts";
+import { useNavScroll } from "~/config/useNavScroll";
+const { handleNavClick } = useNavScroll();
 </script>
 
 <style scoped>
@@ -79,8 +81,8 @@ import { contactInfo } from "~/config/contacts";
 }
 
 .art-footer {
-  background: #2D8062;
-  border-top: 1px solid rgb(223, 222, 222);
+  background: var(--color-footer-bg);
+  border-top: 1px solid var(--color-border-gray);
   margin-top: 30px;
 }
 
@@ -96,7 +98,7 @@ import { contactInfo } from "~/config/contacts";
   font-size: 11pt;
   margin-bottom: 12px;
   text-transform: uppercase;
-  color: #ffffff;
+  color: var(--color-white);
   letter-spacing: 1px;
   text-align: left;
 }
@@ -104,7 +106,7 @@ import { contactInfo } from "~/config/contacts";
 .footer-block p,
 .footer-block a {
   font-size: 11pt;
-  color: #ffffff;
+  color: var(--color-white);
   text-decoration: none;
   line-height: 1.1;
   text-align: left;
@@ -119,7 +121,7 @@ import { contactInfo } from "~/config/contacts";
 }
 
 .footer-block li::marker {
-  color: #E8AC66;
+  color: var(--color-primary);
 }
 
 .social-btn {
@@ -132,7 +134,7 @@ import { contactInfo } from "~/config/contacts";
 }
 
 .footer-link {
-  color: #ffffff;
+  color: var(--color-white);
   text-decoration: none;
   transition: opacity 0.2s ease;
 }
@@ -142,11 +144,10 @@ import { contactInfo } from "~/config/contacts";
 }
 
 .footer-bottom {
-  padding-top: 10px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   text-align: center;
   font-size: 12px;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 @media (max-width: 900px) {

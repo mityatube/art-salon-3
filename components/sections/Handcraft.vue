@@ -44,7 +44,7 @@ const { mobile } = useDisplay();
 
 <style scoped>
 .handcraft-section {
-  background: linear-gradient(to bottom, #ffffff, #f4f4f4, #ffffff);
+  background: linear-gradient(to bottom, var(--color-white), var(--color-light-gray), var(--color-white));
 }
 
 .handcraft-title {
@@ -58,7 +58,7 @@ const { mobile } = useDisplay();
 .section-media__image {
   width: 85%;
   aspect-ratio: 4 / 3;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 7px 15px rgba(0, 0, 0, 0.08);
 }
 
 .section-media__text {
@@ -69,12 +69,18 @@ const { mobile } = useDisplay();
   padding-top: 11%;
 }
 
+@media (max-width: 1350px) {
+  .section-media__text {
+    padding-top: 3%;
+  }
+}
+
 .section-media__text p {
   font-size: 25px;
   line-height: 1.7;
 }
 
-@media (max-width: 1145px) {
+@media (max-width: 1170px) {
   .section-media__text {
     padding-top: 5%;
   }
@@ -107,7 +113,7 @@ const { mobile } = useDisplay();
 
 @media (max-width: 840px) {
   .section-media {
-    padding-bottom: 40px;
+    padding-bottom: 55px;
   }
 
   .section-media__text {
